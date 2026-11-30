@@ -42,6 +42,10 @@ The suite covers what job postings for QA and test automation engineers ask for:
 
 Latest run against the live app: 196 Playwright tests (51 API, 48 Chromium, 42 Firefox, 42 WebKit, 13 mobile) and 69 Postman assertions over 17 requests, all green. The UI tests also check that no page scrolls or is wider than the screen: every page fits one screen and pages through long lists instead.
 
+## What changed in v3 (30 Nov 2026): mobile polish
+
+Buttons, pager and links are at least 44px tall on touch screens, the status select 40px, and the fixed "under the hood" toggle stays clear of the iPhone safe areas. `npm run test:all` stays green.
+
 ## What changed in v2
 
 A polish release: no new features, but fixes found by looking at the app again at phone, tablet and laptop widths. Each fix has its own regression test (17 new Playwright tests).

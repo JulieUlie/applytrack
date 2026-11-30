@@ -478,3 +478,13 @@ body.screen { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
 }
+
+/* touch refinements: 44px tap targets, safe-area for the fixed toggle */
+@media (pointer: coarse) {
+  .btn, .btn.small, .pager-nav .btn { min-height: 44px; }
+  .btn.link { min-height: 44px; display: inline-flex; align-items: center; }
+  select.status { min-height: 40px; }
+}
+@media (max-width: 900px) {
+  .hood-toggle { bottom: calc(12px + env(safe-area-inset-bottom)); right: calc(16px + env(safe-area-inset-right)); }
+}
