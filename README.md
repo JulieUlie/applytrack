@@ -55,6 +55,13 @@ A polish release: no new features, but fixes found by looking at the app again a
 - **404 page:** the button said "Back to the board" but led to the overview; it now offers both.
 - An expired workspace token is replaced once, never in a loop.
 
+## Why it is built this way
+
+- **A small app, a large test suite:** the app is deliberately simple (a job application tracker) so the focus stays on the tests and the skills they show.
+- **API-first test setup:** every test creates its own workspace through the REST API instead of clicking through the UI. Tests stay fast, independent and safe to run in parallel.
+- **One Durable Object per workspace:** each visitor and each test gets its own isolated SQLite database, so nobody sees anyone else's data and tests never collide.
+- **OpenAPI as the contract:** the spec documents the API and is also checked by the tests, so docs and behaviour cannot drift apart.
+
 ## Structure
 
 ```
