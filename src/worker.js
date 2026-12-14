@@ -2,7 +2,7 @@
 // Static UI from ./site, REST API under /api, one SQLite Durable Object per workspace.
 import { DurableObject } from "cloudflare:workers";
 
-const VERSION = "1.0.0";
+const VERSION = "3.0.0";
 export const STATUSES = ["wishlist", "applied", "interview", "offer", "rejected"];
 const TOKEN_RE = /^at_[a-f0-9]{32}$/;
 const ID_RE = /^app_[a-f0-9]{12}$/;

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ApplyTrack API",
-    "version": "1.0.0",
+    "version": "3.0.0",
     "description": "Job application tracker. Every workspace is isolated by its bearer token and deletes itself after 30 days."
   },
   "servers": [
