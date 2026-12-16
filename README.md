@@ -40,7 +40,9 @@ The suite covers what job postings for QA and test automation engineers ask for:
 | Accessibility | `tests/ui/accessibility.spec.ts` (axe-core, WCAG 2.1 AA, keyboard-only flow) |
 | Performance awareness | `tests/api/performance.spec.ts`, response-time budget on every Postman request |
 
-Latest run against the live app: 196 Playwright tests (51 API, 48 Chromium, 42 Firefox, 42 WebKit, 13 mobile) and 69 Postman assertions over 17 requests, all green. The UI tests also check that no page scrolls or is wider than the screen: every page fits one screen and pages through long lists instead.
+Latest run against the live app: 209 Playwright tests (51 API, 48 Chromium, 42 Firefox, 42 WebKit, 13 mobile, 13 screen formats) and 69 Postman assertions over 17 requests, all green. The UI tests also check that no page scrolls or is wider than the screen: every page fits one screen and pages through long lists instead.
+
+**Screen formats (16 Dec 2026, 13 tests in `tests/formats/`):** Every page (overview, board with the add form open, API and tests) opens on the most used phones (Galaxy S24, iPhone SE, iPhone 15, Pixel 7, iPhone 15 Pro Max), tablets (iPad Mini, iPad upright and sideways) and desktop screens (1366×768 laptop, Full HD at 125% scaling, MacBook Air, Full HD, QHD). Screen by screen from top to bottom, each test checks that nothing scrolls sideways, no heading, button, link or form field is cut off at the edge, and on touch screens every button and field meets the WCAG 2.2 target size (24 px, or far enough from its neighbours). All 13 passed on the first run.
 
 ## What changed in v3 (30 Nov 2026): mobile polish
 

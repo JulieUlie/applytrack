@@ -88,6 +88,7 @@ test.describe('When the server misbehaves', () => {
 
     await expect(page.getByRole('heading', { name: 'Applications', level: 1 })).toBeVisible();
     await expect(page.locator('#error-banner')).toBeHidden();
-    expect(await page.evaluate(() => localStorage.getItem('applytrack.token'))).not.toBe(`at_${'f'.repeat(32)}`);
+    // The app stores the new token just after the 201 arrives, so wait for it rather than read it once (was flaky).
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('applytrack.token'))).not.toBe(`at_${'f'.repeat(32)}`);
   });
 });

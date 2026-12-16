@@ -27,7 +27,7 @@ Against live: `$env:BASE_URL='https://applytrack.julietous.workers.dev'; npx pla
 
 ## Tests
 
-- Projects in `playwright.config.ts`: `api` (tests/api), `chromium` (tests/ui), `firefox` + `webkit` (skip accessibility), `mobile` (Pixel 7, only tests tagged `@mobile`).
+- Projects in `playwright.config.ts`: `api` (tests/api), `chromium` (tests/ui), `firefox` + `webkit` (skip accessibility), `mobile` (Pixel 7, only tests tagged `@mobile`). `formats` (tests/formats: 13 most used phone/tablet/desktop sizes, Chromium; `formats.ts` is shared verbatim with the other apps' tests/formats/).
 - Import `test`/`expect` from `tests/fixtures.ts`, not `@playwright/test`. Fixtures: `workspace` (fresh workspace via API, deleted after), `api` (`ApiClient`), `board` (page object with token injected into `localStorage['applytrack.token']`). **API-first setup**: create data through the API, never by clicking.
 - `tests/support/contract.ts` adds `toMatchSchema` (Ajv against `site/openapi.json`) — update the spec when the API shape changes.
 - Locators by role/label; page object in `tests/pages/board-page.ts`. Network mocking via `page.route` in `resilience.spec.ts`. UI tests also assert pages don't scroll or overflow horizontally.

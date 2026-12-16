@@ -30,6 +30,8 @@ export default defineConfig({
     { name: 'firefox', testDir: './tests/ui', testIgnore: /accessibility/, use: { ...devices['Desktop Firefox'] } },
     { name: 'webkit', testDir: './tests/ui', testIgnore: /accessibility/, use: { ...devices['Desktop Safari'] } },
     { name: 'mobile', testDir: './tests/ui', grep: /@mobile/, use: { ...devices['Pixel 7'] } },
+    // Screen formats: the most used phones, tablets and desktop screens (tests/formats/formats.ts), in Chromium.
+    { name: 'formats', testDir: './tests/formats' },
   ],
   webServer: startLocalServer
     ? {

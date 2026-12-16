@@ -1,24 +1,25 @@
 {
-  "generatedAt": "2026-11-30T14:25:40.998Z",
+  "generatedAt": "2026-12-16T13:35:12.246Z",
   "target": "a local build (wrangler dev)",
   "playwright": {
-    "passed": 193,
-    "failed": 3,
+    "passed": 209,
+    "failed": 0,
     "flaky": 0,
     "skipped": 0,
-    "durationMs": 318793,
+    "durationMs": 99144,
     "projects": {
       "api": 51,
       "chromium": 48,
       "firefox": 42,
       "webkit": 42,
-      "mobile": 13
+      "mobile": 13,
+      "formats": 13
     }
   },
   "newman": {
     "requests": 17,
     "assertions": 69,
     "failedAssertions": 0,
-    "durationMs": 3344
+    "durationMs": 1955
   }
 }
