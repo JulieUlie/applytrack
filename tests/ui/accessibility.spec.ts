@@ -48,4 +48,21 @@ test.describe('Accessibility', () => {
 
     await expect(board.row('Keyboard Corp')).toBeVisible();
   });
+
+  // axe's best-practice rules on top of WCAG: landmarks, one h1, heading order; in light and dark
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`every page follows the best-practice rules (${colorScheme})`, async ({ board, api, page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await api.seed(anApplication({ status: 'interview' }));
+      for (const path of ['/', '/board', '/api', '/api#endpoints', '/tests', '/tests#run', '/tests#market', '/tests#postman', '/does-not-exist']) {
+        await page.goto('about:blank');
+        if (path === '/board') await board.goto();
+        else await page.goto(path);
+
+        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+
+        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), path).toEqual([]);
+      }
+    });
+  }
 });

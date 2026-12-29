@@ -40,9 +40,17 @@ The suite covers what job postings for QA and test automation engineers ask for:
 | Accessibility | `tests/ui/accessibility.spec.ts` (axe-core, WCAG 2.1 AA, keyboard-only flow) |
 | Performance awareness | `tests/api/performance.spec.ts`, response-time budget on every Postman request |
 
-Latest run against the live app: 209 Playwright tests (51 API, 48 Chromium, 42 Firefox, 42 WebKit, 13 mobile, 13 screen formats) and 69 Postman assertions over 17 requests, all green. The UI tests also check that no page scrolls or is wider than the screen: every page fits one screen and pages through long lists instead.
+Latest run: 236 Playwright tests (51 API, 58 Chromium, 50 Firefox, 50 WebKit, 14 mobile, 13 screen formats) and 69 Postman assertions over 17 requests, all green. The UI tests also check that no page scrolls or is wider than the screen: every page fits one screen and pages through long lists instead (longer text scrolls inside its own panel).
 
 **Screen formats (16 Dec 2026, 13 tests in `tests/formats/`):** Every page (overview, board with the add form open, API and tests) opens on the most used phones (Galaxy S24, iPhone SE, iPhone 15, Pixel 7, iPhone 15 Pro Max), tablets (iPad Mini, iPad upright and sideways) and desktop screens (1366×768 laptop, Full HD at 125% scaling, MacBook Air, Full HD, QHD). Screen by screen from top to bottom, each test checks that nothing scrolls sideways, no heading, button, link or form field is cut off at the edge, and on touch screens every button and field meets the WCAG 2.2 target size (24 px, or far enough from its neighbours). All 13 passed on the first run.
+
+## What changed in v4 (29 Dec 2026): flat look
+
+- **Look:** the pages now use the colours of the share banner: a light blue page, one solid blue and navy for code and API calls, in light and dark. No gradients or shadows, and the header lines up with the content on every page.
+- **Board:** company, role, date and place are no longer cut off next to the panel on a 1440px screen. Between 1200 and 1359px the place moves to the edit form.
+- **Overview on a phone:** the whole comparison table and the links are there; the page scrolls inside its own area.
+- **Around the pages:** a skip link, canonical and share tags, a home screen icon, security headers, and a message when JavaScript is off.
+- **27 new Playwright test runs** (`tests/ui/page-basics.spec.ts` and two axe best-practice scans over every page, in light and dark).
 
 ## What changed in v3 (30 Nov 2026): mobile polish
 
@@ -75,7 +83,7 @@ src/worker.js            Cloudflare Worker: REST API + one SQLite Durable Object
 site/                    Static UI: overview (index), board, API and Tests pages, openapi.json, published reports
 tests/
   api/                   API tests (CRUD, validation, auth, workspaces, performance)
-  ui/                    UI tests (board, paging and the Under the hood panel, mocking, accessibility, navigation, layout)
+  ui/                    UI tests (board, paging and the Under the hood panel, mocking, accessibility, navigation, layout, page basics)
   pages/board-page.ts    Page object
   fixtures.ts            workspace / api / board fixtures (API-first setup)
   support/               API client, test data builder, OpenAPI contract matcher

@@ -5,42 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ApplyTrack</title>
   <meta name="description" content="A showcase project by Julie Toussaint: Playwright, TypeScript and REST API testing on a small job application tracker, built around what QA automation roles ask for.">
+  <link rel="canonical" href="https://applytrack.julietous.workers.dev/">
   <meta property="og:title" content="ApplyTrack · Playwright and API testing showcase">
   <meta property="og:description" content="Playwright, TypeScript and REST API testing on a small job application tracker, built around what QA automation roles ask for.">
   <meta property="og:image" content="https://applytrack.julietous.workers.dev/og-20261226b.jpg">
+  <meta property="og:image:alt" content="ApplyTrack: a job application board, with the API call behind a moved card.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://applytrack.julietous.workers.dev/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e9f0ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1630" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=13">
+  <link rel="stylesheet" href="/style.css?v=14">
 </head>
 <body class="screen">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="/" aria-label="ApplyTrack home"><img src="/favicon.svg" alt="" width="28" height="28"> ApplyTrack</a>
     <nav aria-label="Main"><a href="/" aria-current="page">Overview</a><a href="/board">Board</a><a href="/api">API</a><a href="/tests">Tests</a></nav>
   </header>
 
-  <main class="landing">
+  <main id="main" tabindex="-1" class="landing">
     <section class="pitch" aria-labelledby="pitch-title">
-      <p class="eyebrow">Showcase project · Julie Toussaint, test automation engineer</p>
       <h1 id="pitch-title">Playwright and REST API testing</h1>
+      <p class="byline">Showcase project · Julie Toussaint, test automation engineer</p>
       <p class="lede">Five years of end-to-end test automation in Ranorex, C# and Oracle PL/SQL for Deutsche Bahn's catering logistics. QA automation roles today also ask for Playwright, TypeScript and REST API testing. This project shows those skills: a small job application tracker, with a test suite built around what the job postings ask for.</p>
       <div class="cta">
         <a class="btn primary" href="/tests">See how it is tested</a>
         <a class="btn line" href="/board">Try the app</a>
         <a class="btn line" href="/api">Explore the API</a>
       </div>
+      <noscript><p class="noscript">The numbers of the latest test run need JavaScript.</p><style>.proof { display: none !important; }</style></noscript>
       <dl class="proof" id="proof" aria-label="Latest test run">
         <div><dt>Playwright tests</dt><dd id="proof-pw">0</dd></div>
         <div><dt>Postman assertions</dt><dd id="proof-pm">0</dd></div>
         <div><dt>Browsers + phone</dt><dd id="proof-browsers">0+0</dd></div>
         <div><dt>Failed</dt><dd id="proof-failed">0</dd></div>
       </dl>
-      <p class="more"><a href="https://github.com/JulieUlie/applytrack">Source on GitHub</a> · <a href="https://jt.julietous.workers.dev/">Portfolio</a></p>
+      <p class="more"><a href="https://github.com/JulieUlie/applytrack">Source on GitHub</a> · <a href="https://jt.julietous.workers.dev/">Portfolio</a> · <a href="https://apps.julietous.workers.dev/">More apps</a></p>
     </section>
 
     <section class="bridge" aria-labelledby="bridge-title">
@@ -65,7 +72,7 @@
   <script type="module">
     import { countUp } from "/count.js?v=1";
     // fallback if the summary cannot be loaded: the numbers of the last published run
-    let pw = 196, pm = 69, failed = 0;
+    let pw = 236, pm = 69, failed = 0;
     try {
       const s = await fetch("/reports/summary.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject()));
       if (s.playwright) { pw = s.playwright.passed; failed = s.playwright.failed; }
