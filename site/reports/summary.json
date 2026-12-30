@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-29T11:50:44.167Z",
-  "target": "https://applytrack.julietous.workers.dev",
+  "generatedAt": "2026-12-30T12:58:32.542Z",
+  "target": "a local build (wrangler dev)",
   "playwright": {
     "passed": 236,
     "failed": 0,
     "flaky": 0,
     "skipped": 0,
-    "durationMs": 36774,
+    "durationMs": 129039,
     "projects": {
       "api": 51,
       "chromium": 58,
@@ -20,6 +20,6 @@
     "requests": 17,
     "assertions": 69,
     "failedAssertions": 0,
-    "durationMs": 2313
+    "durationMs": 2979
   }
 }
