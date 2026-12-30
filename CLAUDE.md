@@ -2,6 +2,15 @@
 
 Job application tracker whose real purpose is a **Playwright + REST API test showcase** (QA portfolio piece). The app is deliberately small; the test suite is the product. Live: https://applytrack.julietous.workers.dev (`/board`, `/api`, `/tests`, `/openapi.json`). README.md is the public-facing write-up (also pushed to GitHub) — keep it in sync with real test counts and changes.
 
+## Purpose and customer needs
+
+Draft of 30 Dec 2026, inferred from the docs; not yet confirmed by the owner or tested with users. A change should serve the goal or a need below. If it does not, say so before building it. If it touches "Not for", ask first.
+
+- **Goal:** prove Playwright and REST API testing skills to people hiring for QA automation. The test suite is the product; the tracker is the thing under test.
+- **Customer:** QA leads and technical interviewers.
+- **Needs:** map the skills to their job posting; inspect real tests and reports; trust that it runs.
+- **Not for:** competing with real job trackers. New features only when they show a testing skill.
+
 ## Commands (run from `apps/applytrack`)
 
 ```powershell
